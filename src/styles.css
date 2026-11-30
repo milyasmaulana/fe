@@ -276,3 +276,121 @@ input[type="checkbox"], input[type="radio"] { width: auto; height: auto; }
 .tbl-orders th:last-child, .tbl-orders td:last-child { padding-right: 16px; }
 .tbl-orders .btn.sm { padding: 6px 10px; }
 .tbl-fixed { table-layout: fixed; }
+
+/* ============================================================
+   RESPONSIF
+   ============================================================ */
+img, svg { max-width: 100%; }
+html { -webkit-text-size-adjust: 100%; }
+
+/* Tablet & di bawahnya (<= 1000px) */
+@media (max-width: 1000px) {
+  /* Inline style di JSX (Dashboard, Reports, Lacak) harus dikalahkan dengan !important */
+  .split, .split.notawrap, .dash2, .alertgrid, .pub-wrap { grid-template-columns: minmax(0, 1fr) !important; }
+
+  /* Sidebar jadi top bar: menu, profil & tombol keluar muncul saat hamburger dibuka */
+  .sidebar { position: sticky; top: 0; z-index: 30; }
+  .sidebar nav { max-height: 70vh; overflow-y: auto; padding-top: 8px; }
+  .sidebar .bottom { display: none; }
+  .sidebar.open .bottom { display: flex; width: 100%; justify-content: space-between; gap: 12px; padding-top: 8px; border-top: 1px solid var(--sidebar-2); }
+  .sidebar .logoutbtn { width: auto; }
+  .sidebar .userbox { flex: 1; min-width: 0; }
+  .sidebar .userbox b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+/* Header publik: menu turun ke baris sendiri jika sempit */
+@media (max-width: 800px) {
+  .pub-head { height: auto; flex-wrap: wrap; padding: 10px 16px; gap: 8px; }
+  .pub-head nav { width: 100%; overflow-x: auto; gap: 4px; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
+  .pub-head nav a { white-space: nowrap; padding: 8px 12px; }
+}
+
+/* Ponsel (<= 600px) */
+@media (max-width: 600px) {
+  body { font-size: 14px; }
+  h1 { font-size: 22px; }
+  h2 { font-size: 16px; }
+
+  /* Cegah iOS zoom otomatis saat fokus ke input */
+  input, select, textarea { font-size: 16px; }
+
+  .main { padding: 16px 12px 24px; }
+  .page-head { margin-bottom: 16px; }
+  .page-head > .btn, .page-head > .row { width: 100%; }
+  .card { padding: 16px; margin-bottom: 16px; }
+  .card.flush { padding: 0; }
+
+  /* Kartu statistik: 1 kolom (juga mengalahkan inline repeat(3,1fr) di Reports) */
+  .stats { grid-template-columns: minmax(0, 1fr) !important; gap: 12px; }
+  .stat { padding: 16px; }
+  .stat .v { font-size: 24px; }
+
+  /* Tabel: tetap bisa digeser horizontal, dibuat lebih rapat */
+  th, td { padding: 10px 8px; font-size: 13px; }
+  th:first-child, td:first-child { padding-left: 12px; }
+  th:last-child, td:last-child { padding-right: 12px; }
+  td.wrap { min-width: 180px; }
+
+  /* Tab & segmented control bisa digeser */
+  .tabs { gap: 18px; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; }
+  .tabs button { flex-shrink: 0; }
+  .seg { max-width: 100%; overflow-x: auto; }
+  .seg button { padding: 8px 14px; white-space: nowrap; }
+
+  /* Filter & baris form: field dengan lebar tetap jadi penuh */
+  .row > div[style*="width: 220px"] { width: 100% !important; }
+  .row > div[style*="min-width"] { min-width: 100% !important; }
+  .row > .searchbox, .row > select { flex: 1 1 100%; }
+
+  /* Paginasi */
+  .pager { padding: 12px; justify-content: center; text-align: center; }
+
+  /* Modal */
+  .modal-bg { padding: 8px; align-items: flex-end; }
+  .modal { padding: 18px; max-height: 92vh; border-radius: 16px 16px 12px 12px; }
+
+  /* Banner, kartu peringatan */
+  .banner { flex-wrap: wrap; padding: 16px; }
+  .acard { padding: 16px; }
+  .acard .foot { flex-wrap: wrap; gap: 10px; }
+
+  /* Grafik batang: geser horizontal jika kolom banyak */
+  .chart { gap: 6px; overflow-x: auto; }
+  .chart .col { min-width: 38px; }
+  .legend { flex-wrap: wrap; gap: 10px; }
+
+  /* Halaman publik */
+  .hero { padding: 32px 16px; }
+  .hero h1 { font-size: 28px; }
+  .hero p { font-size: 15px; }
+  .hero .chips { gap: 10px; }
+  .chip { flex: 1 1 calc(50% - 10px); padding: 10px 12px; }
+  .pub-wrap, .pub-narrow { padding: 24px 12px; gap: 20px; }
+  .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .product { padding: 12px; }
+  .footer { padding: 28px 16px; }
+  .footer-in { gap: 18px; }
+  .cart-line { flex-wrap: wrap; }
+  .step { padding: 16px; }
+
+  /* Login */
+  .login .brandpanel { padding: 24px; }
+  .login .brandpanel h2 { font-size: 26px; margin-top: 24px; }
+  .login .brandpanel ul { margin: 16px 0; }
+  .login .formpanel { padding: 24px 16px; }
+
+  /* Nota */
+  .nota { padding: 18px 16px; }
+
+  /* Tombol lebih mudah disentuh */
+  .btn { min-height: 40px; }
+  .btn.sm { min-height: 34px; }
+}
+
+/* Ponsel sangat kecil (<= 380px) */
+@media (max-width: 380px) {
+  .products { grid-template-columns: minmax(0, 1fr); }
+  .hero h1 { font-size: 24px; }
+  .brandrow b { font-size: 15px; }
+  .quick { grid-template-columns: minmax(0, 1fr); }
+}
